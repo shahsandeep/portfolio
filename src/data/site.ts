@@ -502,7 +502,15 @@ export const nav = [
 export const contact = {
   heading: { pre: "Got something worth", accent: "building", post: "?" },
   body: "Tell me what you're making and where it's stuck — the form goes straight to my inbox and I usually reply within a day. Happy to talk through an idea before there's any commitment.",
-  formName: "contact",
+
+  // ---------------------------------------------------------------------
+  // Web3Forms access key. Get one free in ~30 seconds at https://web3forms.com
+  // — enter this email address, the key arrives by email, paste it here.
+  // No account, no dashboard, unlimited submissions, works on GitHub Pages.
+  // This key is meant to be public; it only routes mail to the address that
+  // created it. Until it's set, the form shows a friendly fallback message.
+  // ---------------------------------------------------------------------
+  accessKey: "YOUR_WEB3FORMS_ACCESS_KEY",
   projectTypes: [
     "Mobile app (Flutter)",
     "Web app or dashboard",

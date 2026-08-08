@@ -86,41 +86,46 @@ node scripts/shoot.mjs "file://$PWD/scripts/og.html" public/og.png 1200 630 view
 
 (Requires `npx playwright install chromium` locally.)
 
-## Contact form
+## Contact form — one-time setup ⚠️
 
-The form in the Contact section uses **Netlify Forms**. There is no API key, no
-third-party script and no serverless function — Netlify detects the form in the
-built HTML at deploy time.
+The form uses **Web3Forms**, which works on any static host including GitHub
+Pages. It needs one access key before it will send anything.
 
-It works because the static export contains the real `<form>` markup with
-`name="contact"`, `data-netlify="true"` and a hidden `form-name` input. The
-submit handler POSTs url-encoded data to `/` with `fetch`, so the visitor stays
-on the page and sees an inline success state.
+1. Go to **https://web3forms.com**
+2. Enter `sandeepshah103@gmail.com` in the "Create Access Key" box
+3. The key arrives by email within seconds — no account, no password
+4. Paste it into `contact.accessKey` in [`src/data/site.ts`](src/data/site.ts)
+5. Commit and push — the workflow redeploys automatically
 
-**One-time setup after the first deploy:**
+Until the key is set, the form shows an amber "setup needed" notice and the
+send button is disabled, so nobody submits into a void.
 
-1. Netlify dashboard → your site → **Forms**. A form named `contact` appears
-   after the first deploy that includes the markup.
-2. **Forms → Settings → Form notifications → Add notification → Email
-   notification** to get submissions in your inbox.
-3. Optional: enable reCAPTCHA there if spam ever becomes a problem. A honeypot
-   field (`bot-field`) is already in place and handles most of it.
+The key is safe to keep in the repo: it only routes mail to the address that
+created it and can't be used for anything else. Submissions are unlimited and
+free, a honeypot field is already wired up, and messages land straight in your
+inbox with no dashboard to check.
 
-Submissions are also stored in the Netlify dashboard. The free tier covers 100
-per month.
+**Changing the form** — the dropdown options live in `contact.projectTypes` in
+`src/data/site.ts`; the fields themselves are in
+[`src/components/ContactForm.tsx`](src/components/ContactForm.tsx). Any
+`<input name="...">` you add is forwarded automatically.
 
-**Changing the form fields** — edit `contact.projectTypes` in `src/data/site.ts`
-for the dropdown; the fields themselves live in
-`src/components/ContactForm.tsx`. Any new `<input name="...">` is picked up
-automatically on the next deploy.
-
-**Moving off Netlify?** Swap the `fetch("/")` target in `ContactForm.tsx` for a
-Formspree or Web3Forms endpoint and drop the `data-netlify` attributes.
+**Switching providers** — point the `fetch` in `ContactForm.tsx` at a Formspree
+endpoint instead. Nothing else in the app depends on the form provider.
 
 ## Deploying
 
-**Netlify** — `netlify.toml` is already configured (`npm run build`, publish `out/`).
+The site deploys to **GitHub Pages** from the `master` branch via
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): install, build,
+upload `out/`, publish.
 
-**GitHub Pages** — push `out/` to a `gh-pages` branch; `public/CNAME` is copied into
-the build output automatically. Note the contact form will not work there —
-Netlify Forms is Netlify-only.
+**One-time repo setup:** Settings → Pages → **Source: GitHub Actions**. Leave
+the custom domain as `devsandeep.in`; `public/CNAME` is included in every build
+so the domain survives deploys.
+
+`public/.nojekyll` is important — without it Pages strips the `_next/` folder
+and the site loads with no CSS or JS.
+
+**Other hosts** — the output in `out/` is plain static files, so Netlify,
+Vercel, Cloudflare Pages or any bucket will serve it. Build command
+`npm run build`, publish directory `out`.
