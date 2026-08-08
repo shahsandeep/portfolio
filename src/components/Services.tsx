@@ -14,10 +14,10 @@ export default function Services() {
               <span className="serif-accent text-accent">not the spec</span>.
             </>
           }
-          intro="Whether it's a new app, an existing one that's drifted, or a backend that needs writing — I'm happy to work as a contractor or join a team full-time."
+          intro="A new app, an existing one that's drifted, a backend that needs writing, an AI feature that needs to work on real data — I'm happy to take it on as a contractor or join a team full-time."
         />
 
-        <div className="mt-14 grid gap-5 lg:mt-20 lg:grid-cols-3">
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:mt-20">
           {services.map((s, i) => (
             <div
               key={s.n}

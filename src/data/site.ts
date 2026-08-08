@@ -1,7 +1,7 @@
 export const profile = {
   name: "Sandeep Shah",
   first: "Sandeep",
-  role: "Product engineer — Flutter & full-stack",
+  role: "Product engineer — mobile, web, backend & AI",
   location: "Dehradun, Uttarakhand, India",
   email: "sandeepshah103@gmail.com",
   phone: "+91 75005 42119",
@@ -20,26 +20,28 @@ export const hero = {
   headlinePre: "Product engineer who",
   headlineAccent: "ships",
   headlinePost: ".",
-  sub: "Four years turning ideas into apps that make it onto the Play Store and the App Store — and stay there. Flutter and Firebase on the surface, Node and AWS underneath. I take features from first sketch to production release, then look after them.",
+  sub: "Four years building products end to end — Flutter apps on both stores, React and Next.js on the web, APIs in Node, NestJS, .NET and Django, and LLM features that do something useful instead of demoing well. I pick the stack that fits the problem and take it all the way to production.",
   stats: [
     { value: "8", label: "apps live in production" },
     { value: "4+", label: "years shipping" },
     { value: "15+", label: "projects delivered" },
-    { value: "2", label: "app stores" },
+    { value: "6", label: "language ecosystems" },
   ],
 };
 
 export const about = {
   paragraphs: [
     "I'm a self-taught engineer from Dehradun. I started writing code because I wanted to build things people could actually download and use — that's still the whole point for me.",
-    "Most of my work is mobile. Flutter apps for food ordering, hotel booking, workplace collaboration and wellness, several of them live on both stores with real users and real support tickets. I'm comfortable owning the whole path: architecture and state management, Firebase and REST integration, offline storage, release pipelines, store review, and the bug reports that arrive afterwards.",
-    "When a project needs a backend, I write it — Node and Express, MongoDB or SQL, JWT auth, deployed on AWS. I've also mentored junior developers and worked directly with founders as a freelancer, which taught me that shipping on time usually beats shipping perfect.",
+    "Mobile is where I've shipped the most: Flutter apps for food ordering, hotel booking, workplace collaboration and wellness, several of them live on both stores with real users and real support tickets. I own the whole path there — architecture and state management, offline storage, release pipelines, store review, and the bug reports that arrive afterwards.",
+    "But I've never wanted to be a one-framework developer. I write the services behind my apps in Node, NestJS and Express, and I've built with .NET and Django when the project or the team called for it. On the web I work in React, Next.js and TypeScript, and I'm comfortable in Angular and Vue when that's what's already there. Databases are whatever fits: MongoDB, PostgreSQL, SQL Server, Firebase.",
+    "Lately a lot of that work has AI in it — wiring LLM APIs into real product features, building retrieval over a client's own content so answers are grounded rather than invented, and using AI-assisted tooling to move faster without shipping code I don't understand.",
+    "I've also mentored junior developers and worked directly with founders as a freelancer, which taught me that shipping on time usually beats shipping perfect.",
   ],
   facts: [
     { k: "Based in", v: "Dehradun, Uttarakhand" },
     { k: "Currently", v: "Senior Flutter Developer, Caruvi Solutions" },
     { k: "Open to", v: "Full-time remote, contract & freelance" },
-    { k: "Languages", v: "English, Hindi" },
+    { k: "Works across", v: "Dart, TypeScript, C#, Python, JavaScript" },
   ],
 };
 
@@ -69,9 +71,20 @@ export const experience: Experience[] = [
       "Architected a shared Flutter codebase so four production apps ship from one design system, one API layer and one release process.",
       "Built real-time order tracking, payment flows and push notification pipelines on Firebase.",
       "Own the release path end to end — versioning, signing, Play Console submission, staged rollout and crash triage.",
+      "Work with the backend team on REST contracts, auth and notification services, so the mobile and server sides move together.",
       "Mentor junior developers, run code review and set the state-management and testing conventions the team follows.",
     ],
-    stack: ["Flutter", "Dart", "BLoC", "GoRouter", "GetIt", "Firebase", "REST"],
+    stack: [
+      "Flutter",
+      "Dart",
+      "BLoC",
+      "GoRouter",
+      "GetIt",
+      "Firebase",
+      "Node.js",
+      "REST",
+      "CI/CD",
+    ],
   },
   {
     role: "Flutter Developer",
@@ -101,8 +114,17 @@ export const experience: Experience[] = [
       "Handled the full cycle solo: scoping, UI, API design, backend, store release and post-launch support.",
       "Built real-time messaging and video-calling features on WebRTC and Firebase.",
       "Wrote Node and Express backends with MongoDB and JWT auth to support the apps I was building.",
+      "Built React admin dashboards so clients could manage their own content, orders and users without coming back to me.",
     ],
-    stack: ["Flutter", "Node.js", "Express", "MongoDB", "WebRTC", "Firebase"],
+    stack: [
+      "Flutter",
+      "Node.js",
+      "Express",
+      "React",
+      "MongoDB",
+      "WebRTC",
+      "Firebase",
+    ],
   },
 ];
 
@@ -305,10 +327,26 @@ export const projects: Project[] = [
   },
 ];
 
+export const aiBand = {
+  title: "AI, where it actually earns its place",
+  body: "I treat AI as another part of the stack, not a demo. That means LLM APIs wired into shipped product features, retrieval pipelines so answers are grounded in a client's own content instead of invented, and AI-assisted tooling in my daily loop — used to move faster, not to ship code I can't explain.",
+  items: [
+    "OpenAI & Gemini APIs",
+    "Prompt design",
+    "RAG pipelines",
+    "Vector search & embeddings",
+    "LangChain",
+    "Streaming responses",
+    "Claude Code",
+    "GitHub Copilot",
+    "Cursor",
+  ],
+};
+
 export const stack = [
   {
     title: "Mobile",
-    note: "Where I spend most of my time",
+    note: "Eight apps on the stores, and counting",
     items: [
       "Flutter",
       "Dart",
@@ -323,50 +361,93 @@ export const stack = [
     ],
   },
   {
-    title: "Backend & cloud",
-    note: "When the app needs something behind it",
+    title: "Backend & APIs",
+    note: "Four ecosystems, same discipline",
     items: [
       "Node.js",
+      "NestJS",
       "Express",
-      "MongoDB",
-      "SQL",
+      ".NET / C#",
+      "Django",
       "REST APIs",
-      "JWT auth",
       "WebSockets",
-      "AWS",
-      "Firebase",
+      "JWT auth",
     ],
   },
   {
     title: "Web",
-    note: "Interfaces and dashboards",
-    items: ["React", "JavaScript", "HTML", "CSS", "Responsive UI"],
+    note: "Product UIs and admin dashboards",
+    items: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Tailwind CSS",
+      "HTML & CSS",
+      "Responsive UI",
+    ],
   },
   {
-    title: "Craft & tooling",
-    note: "How the work gets done",
-    items: ["Git", "GitHub", "Figma", "Postman", "Crashlytics", "CI/CD"],
+    title: "Data, cloud & tooling",
+    note: "The parts nobody sees until they break",
+    items: [
+      "MongoDB",
+      "PostgreSQL",
+      "SQL",
+      "Firebase",
+      "AWS",
+      "Docker",
+      "Git & GitHub",
+      "CI/CD",
+      "Postman",
+      "Figma",
+      "Crashlytics",
+    ],
   },
 ];
+
+export const alsoWorkingWith = {
+  note: "Used on side projects and smaller client work — happy to talk through exactly how far I've taken each one.",
+  items: [
+    "Angular",
+    "RxJS",
+    "Vue 3",
+    "ASP.NET Core",
+    "Entity Framework",
+    "Django REST Framework",
+    "GraphQL",
+    "Redis",
+    "Supabase",
+    "Riverpod",
+    "Playwright",
+    "Serverless functions",
+  ],
+};
 
 export const services = [
   {
     n: "01",
     title: "Mobile apps, end to end",
-    body: "Flutter apps for Android and iOS — architecture, state management, offline support, animation and performance work, right through to store submission and the releases after it.",
+    body: "Flutter apps for Android and iOS — architecture, state management, offline support, animation and performance work, right through to store submission and the releases that follow it.",
     tags: ["Flutter", "Firebase", "Store release"],
   },
   {
     n: "02",
     title: "Backends & APIs",
-    body: "Node and Express services with MongoDB or SQL, JWT auth, third-party integrations and the REST contracts that keep the app and server honest with each other.",
-    tags: ["Node.js", "MongoDB", "REST"],
+    body: "Services in Node, NestJS, .NET or Django, whichever fits your team and your existing code. Auth, third-party integrations, real-time channels and REST contracts that keep client and server honest with each other.",
+    tags: ["Node.js", "NestJS", ".NET", "Django"],
   },
   {
     n: "03",
-    title: "Web frontends",
-    body: "React interfaces and admin dashboards that stay fast on real devices, work at every screen size, and match the product they belong to.",
-    tags: ["React", "JavaScript", "Responsive"],
+    title: "Web apps & dashboards",
+    body: "React and Next.js interfaces in TypeScript — product UIs, internal tools and admin dashboards that stay fast on real devices and work at every screen size. Comfortable picking up an existing Angular or Vue codebase too.",
+    tags: ["React", "Next.js", "TypeScript"],
+  },
+  {
+    n: "04",
+    title: "AI features that ship",
+    body: "LLM integration that solves a real job in your product: assistants grounded in your own content with RAG, structured extraction, streaming responses, and honest guardrails around cost, latency and what the model gets wrong.",
+    tags: ["LLM APIs", "RAG", "Vector search"],
   },
 ];
 
