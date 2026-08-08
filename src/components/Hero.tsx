@@ -77,10 +77,10 @@ export default function Hero() {
               <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" />
             </a>
             <a
-              href={`mailto:${profile.email}`}
+              href="#contact"
               className="group inline-flex items-center gap-2 rounded-full border border-white/14 px-6 py-3.5 text-sm text-chalk transition-colors duration-300 hover:border-accent/50 hover:bg-accent/8"
             >
-              Get in touch
+              Start a conversation
               <ArrowUpRight className="size-4 text-mute transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
             </a>
             <div className="ml-1 flex items-center gap-1">

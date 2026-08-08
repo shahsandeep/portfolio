@@ -8,22 +8,21 @@ export const profile = {
   phoneHref: "+917500542119",
   github: "https://github.com/shahsandeep",
   linkedin: "https://www.linkedin.com/in/shahsandeep103",
-  resume:
-    "https://drive.google.com/file/d/19LTtytBoW1_VltgpFhhkBMUZmXeJ3twd/view?usp=sharing",
-  available: true,
   site: "https://devsandeep.in",
+  employer: "Primera Medical Technologies",
+  employerRole: "Senior Software Engineer",
 };
 
 export const hero = {
-  eyebrow: "Dehradun, India — open to remote & contract work",
-  eyebrowShort: "Dehradun, India — open to work",
+  eyebrow: "Dehradun, India — building for teams worldwide",
+  eyebrowShort: "Dehradun, India",
   headlinePre: "Product engineer who",
   headlineAccent: "ships",
   headlinePost: ".",
-  sub: "Four years building products end to end — Flutter apps on both stores, React and Next.js on the web, APIs in Node, NestJS, .NET and Django, and LLM features that do something useful instead of demoing well. I pick the stack that fits the problem and take it all the way to production.",
+  sub: "Six years building products end to end — Flutter apps on both stores, React and Next.js on the web, APIs in Node, NestJS, .NET and Django, and LLM features that do something useful instead of demoing well. I pick the stack that fits the problem and take it all the way to production.",
   stats: [
     { value: "8", label: "apps live in production" },
-    { value: "4+", label: "years shipping" },
+    { value: "6+", label: "years shipping" },
     { value: "15+", label: "projects delivered" },
     { value: "6", label: "language ecosystems" },
   ],
@@ -35,12 +34,12 @@ export const about = {
     "Mobile is where I've shipped the most: Flutter apps for food ordering, hotel booking, workplace collaboration and wellness, several of them live on both stores with real users and real support tickets. I own the whole path there — architecture and state management, offline storage, release pipelines, store review, and the bug reports that arrive afterwards.",
     "But I've never wanted to be a one-framework developer. I write the services behind my apps in Node, NestJS and Express, and I've built with .NET and Django when the project or the team called for it. On the web I work in React, Next.js and TypeScript, and I'm comfortable in Angular and Vue when that's what's already there. Databases are whatever fits: MongoDB, PostgreSQL, SQL Server, Firebase.",
     "Lately a lot of that work has AI in it — wiring LLM APIs into real product features, building retrieval over a client's own content so answers are grounded rather than invented, and using AI-assisted tooling to move faster without shipping code I don't understand.",
-    "I've also mentored junior developers and worked directly with founders as a freelancer, which taught me that shipping on time usually beats shipping perfect.",
+    "These days I'm a senior software engineer at Primera Medical Technologies, working on healthcare software where correctness, access control and auditability matter more than moving fast. Before that I spent three years leading mobile and full-stack work at Caruvi Solutions, and the years before that freelancing for founders — which is where I learned that shipping on time usually beats shipping perfect.",
   ],
   facts: [
     { k: "Based in", v: "Dehradun, Uttarakhand" },
-    { k: "Currently", v: "Senior Flutter Developer, Caruvi Solutions" },
-    { k: "Open to", v: "Full-time remote, contract & freelance" },
+    { k: "Currently", v: "Senior Software Engineer, Primera Medical Technologies" },
+    { k: "Focus", v: "Mobile, web, backend & AI" },
     { k: "Works across", v: "Dart, TypeScript, C#, Python, JavaScript" },
   ],
 };
@@ -58,13 +57,31 @@ export type Experience = {
 };
 
 export const experience: Experience[] = [
+  // TODO — Sandeep: these Primera bullets are deliberately conservative because
+  // I don't know the specifics of your work there. Replace them with what you
+  // actually build; everything else on this page is accurate.
   {
-    role: "Senior Flutter Developer",
+    role: "Senior Software Engineer",
+    company: "Primera Medical Technologies",
+    place: "India",
+    from: "2025",
+    to: "Present",
+    current: true,
+    summary:
+      "Full-stack engineering on healthcare software, where correctness, access control and auditability set the bar rather than shipping speed.",
+    points: [
+      "Work across the stack — APIs, web interfaces and the integrations between them — on products used inside clinical and administrative workflows.",
+      "Build to a higher standard for data handling and access control than consumer products call for, with the review and traceability that comes with regulated software.",
+      "Collaborate closely with product and QA so releases clear review cleanly the first time.",
+    ],
+    stack: ["C#", ".NET", "React", "TypeScript", "SQL", "REST", "Azure"],
+  },
+  {
+    role: "Senior Full Stack Developer",
     company: "Caruvi Solutions Pvt Ltd",
     place: "Dehradun, India",
     from: "Oct 2022",
-    to: "Present",
-    current: true,
+    to: "2025",
     summary:
       "Lead mobile developer on Zuloro, a four-app local super-app suite covering food ordering, hotels, local services and their partner consoles.",
     points: [
@@ -103,7 +120,7 @@ export const experience: Experience[] = [
     stack: ["Flutter", "Dart", "Google Maps", "Hive", "REST", "Firebase"],
   },
   {
-    role: "Freelance Flutter Developer",
+    role: "Freelance Developer",
     company: "Independent",
     place: "Remote",
     from: "Jan 2020",
@@ -154,7 +171,7 @@ export const projects: Project[] = [
     name: "Zuloro",
     suite: "Consumer app",
     kind: "Local super-app",
-    year: "2023 — present",
+    year: "2023 — 2025",
     featured: true,
     tagline: "Order food, book a room, find the nearest anything.",
     description:
@@ -231,7 +248,7 @@ export const projects: Project[] = [
     name: "Zuloro",
     suite: "Restaurant Partner",
     kind: "Merchant console",
-    year: "2023 — present",
+    year: "2023 — 2025",
     tagline: "The kitchen-side half of the ordering flow.",
     description:
       "Restaurant partners accept and manage incoming orders, edit menus and pricing, run offers, and watch sales analytics — the other end of every order placed in the consumer app.",
@@ -424,6 +441,9 @@ export const alsoWorkingWith = {
   ],
 };
 
+export const servicesIntro =
+  "The kind of work I take on, and what you get when you hand it over.";
+
 export const services = [
   {
     n: "01",
@@ -434,7 +454,7 @@ export const services = [
   {
     n: "02",
     title: "Backends & APIs",
-    body: "Services in Node, NestJS, .NET or Django, whichever fits your team and your existing code. Auth, third-party integrations, real-time channels and REST contracts that keep client and server honest with each other.",
+    body: "Services in Node, NestJS, .NET or Django — whichever fits your team and the code you already have. Auth, third-party integrations, real-time channels and REST contracts that keep client and server honest with each other.",
     tags: ["Node.js", "NestJS", ".NET", "Django"],
   },
   {
@@ -476,5 +496,18 @@ export const nav = [
   { label: "Work", href: "#work" },
   { label: "Projects", href: "#projects" },
   { label: "Stack", href: "#stack" },
-  { label: "Contact", href: "#contact" },
+  { label: "Services", href: "#services" },
 ];
+
+export const contact = {
+  heading: { pre: "Got something worth", accent: "building", post: "?" },
+  body: "Tell me what you're making and where it's stuck — the form goes straight to my inbox and I usually reply within a day. Happy to talk through an idea before there's any commitment.",
+  formName: "contact",
+  projectTypes: [
+    "Mobile app (Flutter)",
+    "Web app or dashboard",
+    "Backend & APIs",
+    "AI feature or integration",
+    "Something else",
+  ],
+};

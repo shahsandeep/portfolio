@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { nav, profile } from "@/data/site";
+import { nav } from "@/data/site";
 import { ArrowUpRight } from "./icons";
 
 export default function Nav() {
@@ -85,12 +85,10 @@ export default function Nav() {
 
           <div className="flex items-center gap-2">
             <a
-              href={profile.resume}
-              target="_blank"
-              rel="noreferrer noopener"
+              href="#contact"
               className="group hidden items-center gap-1.5 rounded-full border border-white/12 px-4 py-2 text-[0.83rem] text-chalk transition-colors hover:border-accent/50 hover:bg-accent/8 sm:inline-flex"
             >
-              Résumé
+              Get in touch
               <ArrowUpRight className="size-3.5 text-mute transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
             </a>
             <button
@@ -140,13 +138,11 @@ export default function Nav() {
             </a>
           ))}
           <a
-            href={profile.resume}
-            target="_blank"
-            rel="noreferrer noopener"
+            href="#contact"
             onClick={() => setOpen(false)}
             className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-ink-950"
           >
-            Download résumé
+            Get in touch
           </a>
         </nav>
       </div>

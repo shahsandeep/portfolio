@@ -10,7 +10,7 @@ export default function Experience() {
           label="Experience"
           title={
             <>
-              Four years, three chairs,{" "}
+              Six years, four teams,{" "}
               <span className="serif-accent text-accent">one habit</span>: get it
               released.
             </>

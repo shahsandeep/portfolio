@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s — Sandeep Shah",
   },
   description:
-    "Sandeep Shah is a product engineer in Dehradun, India. Four years shipping Flutter apps to both stores, React and Next.js on the web, APIs in Node, NestJS, .NET and Django, and LLM features that hold up in production.",
+    "Sandeep Shah is a product engineer in Dehradun, India. Six years shipping Flutter apps to both stores, React and Next.js on the web, APIs in Node, NestJS, .NET and Django, and LLM features that hold up in production.",
   keywords: [
     "Sandeep Shah",
     "full stack developer India",
@@ -62,7 +62,8 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
-  jobTitle: "Senior Software Engineer",
+  jobTitle: profile.employerRole,
+  worksFor: { "@type": "Organization", name: profile.employer },
   email: `mailto:${profile.email}`,
   url: profile.site,
   address: {

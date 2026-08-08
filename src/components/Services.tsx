@@ -1,20 +1,21 @@
-import { services } from "@/data/site";
+import { services, servicesIntro } from "@/data/site";
 import { Section, SectionHeading } from "./SectionHeading";
 
 export default function Services() {
   return (
-    <Section className="border-t border-white/8">
+    <Section id="services" className="border-t border-white/8">
       <div className="container-x">
         <SectionHeading
           index="05"
-          label="How I can help"
+          label="What I do"
+          align="wide"
           title={
             <>
               Bring me the problem,{" "}
               <span className="serif-accent text-accent">not the spec</span>.
             </>
           }
-          intro="A new app, an existing one that's drifted, a backend that needs writing, an AI feature that needs to work on real data — I'm happy to take it on as a contractor or join a team full-time."
+          intro={servicesIntro}
         />
 
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:mt-20">
