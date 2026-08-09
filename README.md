@@ -86,46 +86,75 @@ node scripts/shoot.mjs "file://$PWD/scripts/og.html" public/og.png 1200 630 view
 
 (Requires `npx playwright install chromium` locally.)
 
-## Contact form — one-time setup ⚠️
+## Contact form
 
-The form uses **Web3Forms**, which works on any static host including GitHub
-Pages. It needs one access key before it will send anything.
+Uses **FormSubmit** via its AJAX endpoint — no account, no API key, no backend.
+The endpoint is set in `contact.endpoint` in [`src/data/site.ts`](src/data/site.ts):
 
-1. Go to **https://web3forms.com**
-2. Enter `sandeepshah103@gmail.com` in the "Create Access Key" box
-3. The key arrives by email within seconds — no account, no password
-4. Paste it into `contact.accessKey` in [`src/data/site.ts`](src/data/site.ts)
-5. Commit and push — the workflow redeploys automatically
+```
+https://formsubmit.co/ajax/sandeepshah103@gmail.com
+```
 
-Until the key is set, the form shows an amber "setup needed" notice and the
-send button is disabled, so nobody submits into a void.
+**Activate it once.** The first ever submission makes FormSubmit email
+`sandeepshah103@gmail.com` a confirmation link. Click it and the form works
+permanently. Until you do, messages are held rather than delivered — so send
+yourself a test message as soon as the site is live, then click the link.
 
-The key is safe to keep in the repo: it only routes mail to the address that
-created it and can't be used for anything else. Submissions are unlimited and
-free, a honeypot field is already wired up, and messages land straight in your
-inbox with no dashboard to check.
+**Then hide your address.** After activating, FormSubmit gives you a
+random-string alias like `https://formsubmit.co/ajax/a1b2c3d4e5f6…`. Paste that
+into `contact.endpoint` in place of the raw address so scrapers can't pull your
+email out of the JS bundle.
 
-**Changing the form** — the dropdown options live in `contact.projectTypes` in
-`src/data/site.ts`; the fields themselves are in
+Already wired up:
+
+| Field | Purpose |
+| --- | --- |
+| `_subject` | Subject line reads `devsandeep.in — Web app or dashboard from Priya` |
+| `_replyto` | Hitting reply goes straight to the sender |
+| `_template: table` | Submissions arrive as a readable table, not a wall of text |
+| `_captcha: false` | Required — AJAX submissions can't render the captcha page |
+| `_honey` | Hidden honeypot; bots fill it, submissions get dropped silently |
+
+**Changing the form** — dropdown options live in `contact.projectTypes` in
+`src/data/site.ts`; the fields are in
 [`src/components/ContactForm.tsx`](src/components/ContactForm.tsx). Any
 `<input name="...">` you add is forwarded automatically.
 
-**Switching providers** — point the `fetch` in `ContactForm.tsx` at a Formspree
-endpoint instead. Nothing else in the app depends on the form provider.
+**Switching providers** — change `contact.endpoint` and the success check in
+`ContactForm.tsx`. Nothing else depends on the provider.
 
 ## Deploying
 
-The site deploys to **GitHub Pages** from the `master` branch via
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): install, build,
-upload `out/`, publish.
+⚠️ **Read this before merging to `master`.**
 
-**One-time repo setup:** Settings → Pages → **Source: GitHub Actions**. Leave
-the custom domain as `devsandeep.in`; `public/CNAME` is included in every build
-so the domain survives deploys.
+The repo currently has no workflow file. The `pages-build-deployment` runs you
+see in the Actions tab are GitHub's *built-in* Pages builder, which fires
+automatically when Pages is set to "Deploy from a branch". It copies the branch
+contents to the CDN and runs Jekyll over them — **it does not run `npm`**. That
+was fine when the site was a hand-written `index.html` at the repo root. It
+will not work now, because the site has to be built first.
 
-`public/.nojekyll` is important — without it Pages strips the `_next/` folder
-and the site loads with no CSS or JS.
+So there are two steps, and the order matters:
 
-**Other hosts** — the output in `out/` is plain static files, so Netlify,
-Vercel, Cloudflare Pages or any bucket will serve it. Build command
-`npm run build`, publish directory `out`.
+**1. Settings → Pages → Build and deployment → Source: `GitHub Actions`**
+
+Do this *before* merging. After the merge there is no `index.html` at the repo
+root — it's generated into `out/` — so if the source is still "Deploy from a
+branch", devsandeep.in serves a 404.
+
+**2. Merge to `master`**
+
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) takes over:
+`npm ci` → `npm run build` → upload `out/` → publish. Expect ~2 minutes, versus
+the ~40 seconds the old built-in builder took.
+
+Notes:
+
+- `public/.nojekyll` ships in every build. Without it Jekyll strips the
+  `_next/` folder and the site loads with no CSS or JS.
+- `public/CNAME` also ships in every build, so the custom domain survives
+  deploys.
+
+**Other hosts** — `out/` is plain static files, so Netlify, Vercel, Cloudflare
+Pages or any bucket will serve it. Build command `npm run build`, publish
+directory `out`.

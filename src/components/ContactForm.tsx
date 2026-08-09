@@ -9,10 +9,6 @@ type State = "idle" | "sending" | "sent" | "error";
 const fieldBase =
   "w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-[0.95rem] text-chalk placeholder:text-faint transition-colors focus:border-accent/50 focus:bg-white/[0.05] focus:outline-none";
 
-const keyIsSet =
-  contact.accessKey.length > 0 &&
-  contact.accessKey !== "YOUR_WEB3FORMS_ACCESS_KEY";
-
 export default function ContactForm() {
   const [state, setState] = useState<State>("idle");
 
@@ -22,9 +18,11 @@ export default function ContactForm() {
     const data = new FormData(form);
 
     const payload: Record<string, string> = {
-      access_key: contact.accessKey,
-      subject: `New enquiry from ${data.get("name") || "the site"} — devsandeep.in`,
-      from_name: "devsandeep.in",
+      // FormSubmit control fields
+      _subject: `devsandeep.in — ${data.get("projectType") || "New enquiry"} from ${data.get("name") || "a visitor"}`,
+      _template: "table",
+      _captcha: "false", // AJAX can't render the captcha page
+      _replyto: String(data.get("email") ?? ""),
     };
     data.forEach((value, key) => {
       if (typeof value === "string") payload[key] = value;
@@ -32,7 +30,7 @@ export default function ContactForm() {
 
     setState("sending");
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch(contact.endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -41,7 +39,10 @@ export default function ContactForm() {
         body: JSON.stringify(payload),
       });
       const json = await res.json();
-      if (!res.ok || !json.success) throw new Error(json.message ?? "failed");
+      // FormSubmit returns success as the string "true"
+      if (!res.ok || String(json.success) !== "true") {
+        throw new Error(json.message ?? "failed");
+      }
       form.reset();
       setState("sent");
     } catch {
@@ -81,12 +82,13 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} className="card-surface rounded-2xl p-6 sm:p-8">
-      {/* Web3Forms honeypot — real people never see or fill this */}
+      {/* FormSubmit honeypot — bots fill it, real people never see it */}
       <input
-        type="checkbox"
-        name="botcheck"
+        type="text"
+        name="_honey"
         tabIndex={-1}
         aria-hidden
+        autoComplete="off"
         className="hidden"
       />
 
@@ -172,7 +174,7 @@ export default function ContactForm() {
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          disabled={state === "sending" || !keyIsSet}
+          disabled={state === "sending"}
           className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-ink-950 transition-transform duration-300 hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-60"
         >
           {state === "sending" ? "Sending…" : "Send message"}
@@ -182,19 +184,6 @@ export default function ContactForm() {
           Or email me directly, if you prefer.
         </p>
       </div>
-
-      {!keyIsSet ? (
-        <p className="mt-4 rounded-xl border border-amber-400/25 bg-amber-400/8 px-4 py-3 text-[0.85rem] text-amber-200">
-          Setup needed: add your Web3Forms access key to{" "}
-          <code className="font-mono text-[0.8rem]">contact.accessKey</code> in{" "}
-          <code className="font-mono text-[0.8rem]">src/data/site.ts</code>.
-          Until then, please email{" "}
-          <a href={`mailto:${profile.email}`} className="underline">
-            {profile.email}
-          </a>
-          .
-        </p>
-      ) : null}
 
       {state === "error" ? (
         <p

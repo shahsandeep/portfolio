@@ -504,13 +504,17 @@ export const contact = {
   body: "Tell me what you're making and where it's stuck — the form goes straight to my inbox and I usually reply within a day. Happy to talk through an idea before there's any commitment.",
 
   // ---------------------------------------------------------------------
-  // Web3Forms access key. Get one free in ~30 seconds at https://web3forms.com
-  // — enter this email address, the key arrives by email, paste it here.
-  // No account, no dashboard, unlimited submissions, works on GitHub Pages.
-  // This key is meant to be public; it only routes mail to the address that
-  // created it. Until it's set, the form shows a friendly fallback message.
+  // FormSubmit AJAX endpoint — no account, no API key, works on GitHub Pages.
+  //
+  // FIRST-RUN ACTIVATION: the very first submission triggers a confirmation
+  // email from FormSubmit to sandeepshah103@gmail.com. Click the link in it
+  // once and the form is live forever after. Until then, messages are held.
+  //
+  // AFTER ACTIVATION: FormSubmit gives you a random-string alias, e.g.
+  // https://formsubmit.co/ajax/a1b2c3d4e5f6...  — paste it in below to keep
+  // the raw address out of the page source and away from scrapers.
   // ---------------------------------------------------------------------
-  accessKey: "YOUR_WEB3FORMS_ACCESS_KEY",
+  endpoint: "https://formsubmit.co/ajax/sandeepshah103@gmail.com",
   projectTypes: [
     "Mobile app (Flutter)",
     "Web app or dashboard",
