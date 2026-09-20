@@ -1,0 +1,11 @@
+
+The [AzureStreamRaw] log disproves the burstiness theory. Chunks are len=1–23 arriving every few ms (#13 len=3, #18 len=11, #24 len=6, #37 len=20). Azure streams per-token. All burstiness is ours.
+
+1. TryBuild() already computes the partial value of pendingKey when it tolerantly closes the buffer — it just discards it as "not settled". Return it. That's the change.
+2. Emit only new characters, not the full pending value — otherwise we reintroduce the O(n²) we just fixed:
+event: delta  data: {"key":"subjective","t":"<chars since last emit>"}
+event: settled data: {"subjective": <validated value>}
+   Client appends t to a per-key display buffer. No JSON parsing on the client — t is already-decoded plain text extracted from inside the string literal, so it is structurally incapable of being broken JSON.
+3. The validator does not change. settled still only fires after validation and is still the only thing that writes app state / enables editing / gets saved. delta is display-only; on settled we discard the display buffer and replace it with the validated value. We never keep unvalidated content — the user just sees text while it's en route.
+4. Drop the throttle tick for deltas. Emit on each Azure delta, coalesced to ~50ms. Keep the tick only as a keepalive when nothing has changed.
+5. Client: append deltas to a ref, drain to state via requestAnimationFrame at clamp(backlog/2s, 200, 4000) chars/sec. One setState per frame, not per delta.
